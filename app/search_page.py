@@ -5,6 +5,7 @@ import streamlit as st
 from common import display_name, find_nearest, list_all, load_options, md_safe, new_connection, public_site_count
 from i18n import apply_direction, language_picker, t, t_data, t_service
 from style import apply_style, brand
+from tracking import track
 
 # value sent to the search engine -> text key
 SITE_GROUPS = {
@@ -205,6 +206,7 @@ else:
             summary = (t("browse_summary", matches=result["matches"]) if browse else
                        t("results_summary", shown=len(results), matches=result["matches"], zip=params["zip"]))
             st.markdown(f"**{summary}**")
+            track("search", once_key=f"search-{params['group']}-{params['service']}-{params['language']}-{params['zip']}-{browse}")
             for position, site in enumerate(results):
                 result_card(site, position)
 

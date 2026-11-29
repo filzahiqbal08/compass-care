@@ -8,6 +8,7 @@ import streamlit as st
 from common import md_safe
 from i18n import apply_direction, language_picker, t, t_data
 from style import apply_style, brand
+from tracking import track
 
 apply_style()
 top = st.columns([3, 2], vertical_alignment="center")
@@ -23,6 +24,7 @@ site = st.session_state.get("selected_site")
 if not site:
     st.info(t("no_clinic_selected"))
 else:
+    track("booking", once_key=f"booking-{site['name']}-{site['zip5']}")
     with st.container(key="cc_box_book"):
         st.markdown(f"### {md_safe(site['name'])}")
         st.markdown(f":material/location_on: {md_safe(site['address'])}, {md_safe(site['city'])} {site['zip5']}")
